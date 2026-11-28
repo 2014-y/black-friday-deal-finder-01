@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} — Real Black Friday Deals, Checked by Hand</title>
+<meta name="description" content="Black Friday and Cyber Monday deals that were actually checked on the store's own page. Every deal shows the sale price, the usual price, when it was checked, and whether it is really a deal.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">Black Friday &amp; Cyber Monday 2026</p>
+    <h1>Black Friday Deal Finder</h1>
+    <p class="tagline">Real deals, checked by hand on the store's own page — not scraped list prices, not ads.</p>
+    <div class="stats" id="stats">
+      <div class="stat"><span class="stat-num">{{DEAL_COUNT}}</span><span class="stat-label">deals checked</span></div>
+      <div class="stat"><span class="stat-num">{{TRUE_COUNT}}</span><span class="stat-label">true deals</span></div>
+      <div class="stat"><span class="stat-num">${{TOTAL_SAVINGS}}</span><span class="stat-label">total savings</span></div>
+      <div class="stat"><span class="stat-num">3</span><span class="stat-label">stores</span></div>
+    </div>
+    <p class="checked-line">Prices checked <strong>{{CHECKED_AT}}</strong> (Beijing time). Prices move fast on Black Friday — always re-check the linked store page before you pay.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Search and filter deals">
+    <label class="search-label" for="search">Search
+      <input id="search" type="search" placeholder="Try “AirPods”, “OLED”, “laptop”… " autocomplete="off">
+    </label>
+    <div class="filter-row">
+      <div class="chip-group" id="category-chips" role="group" aria-label="Filter by category">
+        {{CATEGORY_CHIPS}}
+      </div>
+    </div>
+    <div class="filter-row selects">
+      <label>Store
+        <select id="store-filter">
+          <option value="">All stores</option>
+          {{STORE_OPTIONS}}
+        </select>
+      </label>
+      <label>Discount
+        <select id="discount-filter">
+          <option value="0">Any discount</option>
+          <option value="50">50% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="30">30% off or more</option>
+          <option value="20">20% off or more</option>
+        </select>
+      </label>
+      <label>Sort
+        <select id="sort-select">
+          <option value="discount">Biggest discount first</option>
+          <option value="savings">Biggest savings first</option>
+          <option value="price-asc">Lowest price first</option>
+          <option value="price-desc">Highest price first</option>
+        </select>
+      </label>
+      <button id="reset-btn" type="button">Reset</button>
+    </div>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+  </section>
+
+  <section class="deal-grid" id="deal-grid" aria-label="Deals">
+    {{CARDS}}
+  </section>
+
+  <section class="how" id="how-we-check">
+    <h2>How we decide if a deal is really a deal</h2>
+    <p>Every price on this page was read off the store's own product page in a verification pass in the early hours of Nov 29, 2026 (Beijing time). The store link on each card goes to that same product page. Nothing here is a guess, and no price was copied from another deals site.</p>
+    <ul class="verdict-key">
+      <li><span class="badge badge-true">TRUE DEAL</span> — 40% off or more, or a verified all-time low. The real thing.</li>
+      <li><span class="badge badge-good">GOOD DEAL</span> — 25–39% off. A solid cut worth buying.</li>
+      <li><span class="badge badge-fair">FAIR DEAL</span> — 15–24% off. Decent, not dramatic.</li>
+      <li><span class="badge badge-mild">MILD</span> — under 15% off. Small cut — only buy if you wanted it anyway.</li>
+    </ul>
+    <p>Two honest caveats we found while checking:</p>
+    <ul>
+      <li>The LG 65&Prime; C6 OLED is 48% off its list price — but that sale price has held since late October, so it is not a fresh Black Friday drop. The badge says TRUE DEAL because the cut is real; the note says so too.</li>
+      <li>Some doorbusters are flagged in-store only, and a few end Nov 28 (US time). The note on each card says when that applies.</li>
+    </ul>
+    <p>One deal we checked and <strong>left out</strong>: the Samsung 9100 PRO 2TB SSD. Newegg's Black Friday promo listed it at $349.99, but the live product page showed no price and another tracker reported the $349.99 was gone. A deal we cannot confirm does not make the list.</p>
+  </section>
+
+  <footer class="site-footer">
+    <p>All prices in USD. “Usual price” is the store's own list / comparable value at check time. Deals end, sell out, or move — the store page is the truth, this page is a snapshot from {{CHECKED_AT}}.</p>
+    <p>Built as a static site. This page makes no network requests: no trackers, no ads, no external images or fonts. It works offline from these files.</p>
+  </footer>
+</main>
+
+<script type="application/json" id="deals-data">{{DEALS_JSON}}</script>
+<script src="app.js"></script>
+</body>
+</html>
