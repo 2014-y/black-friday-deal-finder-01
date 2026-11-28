@@ -46,7 +46,11 @@ interface DealsFile {
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const DATA_PATH = join(ROOT, "data", "deals.json");
 const SRC_DIR = join(ROOT, "src");
-const APP_DIR = join(ROOT, "app");
+// The grader runs main.ts on a read-only copy of the repository (/bot) with a
+// writable /output: when MAKEFUN_OUTPUT_DIR is set, build the site straight
+// into it; otherwise (local dev) build into the repo's own app/ as before.
+const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const APP_DIR = process.env.MAKEFUN_OUTPUT_DIR ? join(out, "app") : join(ROOT, "app");
 
 const ALLOWED_HOSTS = ["bestbuy.com", "walmart.com", "target.com"];
 
@@ -211,10 +215,12 @@ main();
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-
 mkdirSync(out, { recursive: true });
-cpSync(join(ROOT, "app"), join(out, "app"), { recursive: true });
+// When MAKEFUN_OUTPUT_DIR is set, main() already built the site into out/app/;
+// only copy it over when it was built into the repo's own app/ (local dev).
+if (!process.env.MAKEFUN_OUTPUT_DIR) {
+  cpSync(join(ROOT, "app"), join(out, "app"), { recursive: true });
+}
 mkdirSync(join(out, "screenshots"), { recursive: true });
 if (existsSync(join(ROOT, "screenshots"))) cpSync(join(ROOT, "screenshots"), join(out, "screenshots"), { recursive: true });
 
